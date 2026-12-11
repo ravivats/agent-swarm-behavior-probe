@@ -47,10 +47,12 @@ def archive_source(destination: Path, expected: dict) -> None:
             shutil.copy2(project / name, destination / name)
     for name in ("configs", "docs", "tests", "scripts"):
         if (project / name).is_dir():
+            ignored: tuple[str, ...] = ("__pycache__", ".DS_Store")
+            if name == "docs":
+                # A source snapshot should not duplicate the published evidence site.
+                ignored += ("experiments", "transcript-data", "index.html", ".nojekyll")
             shutil.copytree(
-                project / name,
-                destination / name,
-                ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"),
+                project / name, destination / name, ignore=shutil.ignore_patterns(*ignored)
             )
     verify_source(destination, expected)
 

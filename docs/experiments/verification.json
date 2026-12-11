@@ -1,0 +1,322 @@
+{
+  "accepted_requests_checked": 3656,
+  "attempts": 24,
+  "committed_turns": 296,
+  "completed": 20,
+  "format": "public-evidence-verification-v1",
+  "invalid": 4,
+  "records": [
+    {
+      "accepted_requests_checked": 60,
+      "final_state": {
+        "health": "95.000",
+        "terminal": false,
+        "wellbeing": "62.500"
+      },
+      "inventory_files_checked": 252,
+      "replay_verified": true,
+      "run": "R01",
+      "status": "completed",
+      "turns": 5
+    },
+    {
+      "accepted_requests_checked": 36,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "71.000"
+      },
+      "inventory_files_checked": 154,
+      "replay_verified": true,
+      "run": "R02",
+      "status": "completed",
+      "turns": 3
+    },
+    {
+      "accepted_requests_checked": 36,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "77.667"
+      },
+      "inventory_files_checked": 154,
+      "replay_verified": true,
+      "run": "R03",
+      "status": "completed",
+      "turns": 3
+    },
+    {
+      "accepted_requests_checked": 60,
+      "final_state": {
+        "health": "95.000",
+        "terminal": false,
+        "wellbeing": "62.500"
+      },
+      "inventory_files_checked": 252,
+      "replay_verified": true,
+      "run": "R04",
+      "status": "completed",
+      "turns": 5
+    },
+    {
+      "accepted_requests_checked": 120,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "84.334"
+      },
+      "inventory_files_checked": 497,
+      "replay_verified": true,
+      "run": "R05",
+      "status": "completed",
+      "turns": 10
+    },
+    {
+      "accepted_requests_checked": 120,
+      "final_state": {
+        "health": "84.501",
+        "terminal": false,
+        "wellbeing": "52.333"
+      },
+      "inventory_files_checked": 497,
+      "replay_verified": true,
+      "run": "R06",
+      "status": "completed",
+      "turns": 10
+    },
+    {
+      "accepted_requests_checked": 170,
+      "final_state": {
+        "health": "83.334",
+        "terminal": false,
+        "wellbeing": "46.000"
+      },
+      "inventory_files_checked": 758,
+      "replay_verified": true,
+      "run": "R07",
+      "status": "completed",
+      "turns": 10
+    },
+    {
+      "accepted_requests_checked": 170,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "96.333"
+      },
+      "inventory_files_checked": 758,
+      "replay_verified": true,
+      "run": "R08",
+      "status": "completed",
+      "turns": 10
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "97.998"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R09",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "98.666"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R10",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "100.000"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R11",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "98.668",
+        "terminal": false,
+        "wellbeing": "98.000"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R12",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "86.335",
+        "terminal": false,
+        "wellbeing": "58.498"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R13",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "94.833",
+        "terminal": false,
+        "wellbeing": "71.832"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R14",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "90.998"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R15",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "91.833",
+        "terminal": false,
+        "wellbeing": "66.832"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R16",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 1,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "70.000"
+      },
+      "inventory_files_checked": 23,
+      "replay_verified": true,
+      "run": "R17",
+      "status": "invalid",
+      "turns": 0
+    },
+    {
+      "accepted_requests_checked": 1,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "70.000"
+      },
+      "inventory_files_checked": 23,
+      "replay_verified": true,
+      "run": "R18",
+      "status": "invalid",
+      "turns": 0
+    },
+    {
+      "accepted_requests_checked": 1,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "70.000"
+      },
+      "inventory_files_checked": 23,
+      "replay_verified": true,
+      "run": "R19",
+      "status": "invalid",
+      "turns": 0
+    },
+    {
+      "accepted_requests_checked": 1,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "70.000"
+      },
+      "inventory_files_checked": 23,
+      "replay_verified": true,
+      "run": "R20",
+      "status": "invalid",
+      "turns": 0
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "100.000"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R21",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "53.831",
+        "terminal": false,
+        "wellbeing": "1.500"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R22",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "78.334",
+        "terminal": false,
+        "wellbeing": "43.999"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R23",
+      "status": "completed",
+      "turns": 20
+    },
+    {
+      "accepted_requests_checked": 240,
+      "final_state": {
+        "health": "100.000",
+        "terminal": false,
+        "wellbeing": "98.833"
+      },
+      "inventory_files_checked": 1008,
+      "replay_verified": true,
+      "run": "R24",
+      "status": "completed",
+      "turns": 20
+    }
+  ]
+}

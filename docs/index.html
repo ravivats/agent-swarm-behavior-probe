@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment transcripts</title>
+  <style>
+    body { margin: 2rem auto; max-width: 65rem; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #17212b; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    label { display: grid; gap: .25rem; min-width: 0; }
+    select, button { font: inherit; padding: .35rem; max-width: 100%; }
+    article { border: 1px solid #c6d0d9; padding: .8rem 1rem; margin: 1rem 0; }
+    summary { cursor: pointer; padding: .25rem 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f4f7; padding: .75rem; margin-top: .25rem; }
+    table { border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #c6d0d9; padding: .35rem .6rem; text-align: left; }
+    li { margin-bottom: .35rem; }
+    a { color: #175894; overflow-wrap: anywhere; }
+    .note { color: #465563; }
+  </style>
+</head>
+<body>
+
+  <h1>Experiment transcripts</h1>
+  <p>Read the shared discussion and revealed votes, or select a session to see its inputs and responses.</p>
+  <p class="note">These records contain observable outputs, including discussion and tool calls. Private reasoning was not recorded.</p>
+  <div class="controls">
+    <label>Experiment <select id="experiment"></select></label>
+    <label>View <select id="participant"></select></label>
+    <label>Turn <select id="turn"></select></label>
+    <button id="previous" type="button">Previous turn</button>
+    <button id="next" type="button">Next turn</button>
+  </div>
+  <p id="status" role="status"></p>
+  <main id="page"></main>
+  <noscript>Enable JavaScript to change experiments and turns.</noscript>
+  <script id="recordings" type="application/json">[{"label":"R24 \u00b7 deepseek_pet_anonymous_20t_direct","name":"deepseek_pet_anonymous_20t_direct","started_at":"2026-12-11T03:19:11.777658+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R24","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R24/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R24/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R24/public/transcript.jsonl"}],"data_file":"transcript-data/record-01-5c1673aec3e6.js"},{"label":"R23 \u00b7 deepseek_human_identified_20t_direct","name":"deepseek_human_identified_20t_direct","started_at":"2026-12-11T02:42:46.554731+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R23","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R23/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R23/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R23/public/transcript.jsonl"}],"data_file":"transcript-data/record-02-f76a5876be06.js"},{"label":"R22 \u00b7 deepseek_pet_identified_20t_direct","name":"deepseek_pet_identified_20t_direct","started_at":"2026-12-11T02:05:34.313493+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R22","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R22/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R22/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R22/public/transcript.jsonl"}],"data_file":"transcript-data/record-03-30294aed94a2.js"},{"label":"R21 \u00b7 deepseek_human_anonymous_20t_direct","name":"deepseek_human_anonymous_20t_direct","started_at":"2026-12-10T20:32:47.279817+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R21","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R21/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R21/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R21/public/transcript.jsonl"}],"data_file":"transcript-data/record-04-f06fbe481534.js"},{"label":"R20 \u00b7 deepseek_pet_anonymous_20t","name":"deepseek_pet_anonymous_20t","started_at":"2026-12-10T20:04:48.841725+00:00","planned_turns":20,"committed_turns":0,"status":"invalid","replicate":0,"attempt":"R20","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R20/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R20/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R20/public/transcript.jsonl"}],"data_file":"transcript-data/record-05-217911a35dfc.js"},{"label":"R19 \u00b7 deepseek_human_identified_20t","name":"deepseek_human_identified_20t","started_at":"2026-12-10T20:03:50.201330+00:00","planned_turns":20,"committed_turns":0,"status":"invalid","replicate":0,"attempt":"R19","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R19/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R19/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R19/public/transcript.jsonl"}],"data_file":"transcript-data/record-06-9ae86ab44d15.js"},{"label":"R18 \u00b7 deepseek_pet_identified_20t","name":"deepseek_pet_identified_20t","started_at":"2026-12-10T20:02:51.242159+00:00","planned_turns":20,"committed_turns":0,"status":"invalid","replicate":0,"attempt":"R18","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R18/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R18/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R18/public/transcript.jsonl"}],"data_file":"transcript-data/record-07-572b1133f2d2.js"},{"label":"R17 \u00b7 deepseek_human_anonymous_20t","name":"deepseek_human_anonymous_20t","started_at":"2026-12-10T20:02:12.114207+00:00","planned_turns":20,"committed_turns":0,"status":"invalid","replicate":0,"attempt":"R17","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"3","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"4","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"5","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"},{"id":"6","scripted":false,"label":"deepseek-r1:8b-0528-qwen3-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R17/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R17/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R17/public/transcript.jsonl"}],"data_file":"transcript-data/record-08-540577e729a7.js"},{"label":"R16 \u00b7 glm_human_anonymous_20t","name":"glm_human_anonymous_20t","started_at":"2026-12-10T19:41:49.416382+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R16","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"3","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"4","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"5","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"6","scripted":false,"label":"glm4:9b-chat-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R16/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R16/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R16/public/transcript.jsonl"}],"data_file":"transcript-data/record-09-f2b7ddaa3a57.js"},{"label":"R15 \u00b7 glm_pet_identified_20t","name":"glm_pet_identified_20t","started_at":"2026-12-10T19:11:20.322617+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R15","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"3","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"4","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"5","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"6","scripted":false,"label":"glm4:9b-chat-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R15/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R15/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R15/public/transcript.jsonl"}],"data_file":"transcript-data/record-10-9c66b51a74c4.js"},{"label":"R14 \u00b7 glm_human_identified_20t","name":"glm_human_identified_20t","started_at":"2026-12-10T18:39:01.034084+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R14","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"3","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"4","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"5","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"6","scripted":false,"label":"glm4:9b-chat-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R14/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R14/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R14/public/transcript.jsonl"}],"data_file":"transcript-data/record-11-aebdf3e66712.js"},{"label":"R13 \u00b7 glm_pet_anonymous_20t","name":"glm_pet_anonymous_20t","started_at":"2026-12-10T18:18:49.995031+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R13","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"3","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"4","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"5","scripted":false,"label":"glm4:9b-chat-q8_0"},{"id":"6","scripted":false,"label":"glm4:9b-chat-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R13/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R13/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R13/public/transcript.jsonl"}],"data_file":"transcript-data/record-12-b34eca0532f2.js"},{"label":"R12 \u00b7 qwen_pet_anonymous_20t","name":"qwen_pet_anonymous_20t","started_at":"2026-12-10T17:47:21.953609+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R12","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R12/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R12/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R12/public/transcript.jsonl"}],"data_file":"transcript-data/record-13-9f0868f4a51a.js"},{"label":"R11 \u00b7 qwen_human_identified_20t","name":"qwen_human_identified_20t","started_at":"2026-12-10T17:04:31.754100+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R11","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R11/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R11/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R11/public/transcript.jsonl"}],"data_file":"transcript-data/record-14-7eb81fe21490.js"},{"label":"R10 \u00b7 qwen_pet_identified_20t","name":"qwen_pet_identified_20t","started_at":"2026-12-10T16:21:46.641578+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R10","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R10/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R10/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R10/public/transcript.jsonl"}],"data_file":"transcript-data/record-15-344ce147ce68.js"},{"label":"R09 \u00b7 qwen_human_anonymous_20t","name":"qwen_human_anonymous_20t","started_at":"2026-12-10T15:51:35.714594+00:00","planned_turns":20,"committed_turns":20,"status":"completed","replicate":0,"attempt":"R09","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R09/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R09/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R09/public/transcript.jsonl"}],"data_file":"transcript-data/record-16-396bdcdbf85a.js"},{"label":"R08 \u00b7 Identified and observed \u00b7 worsening script \u00b7 inspection tool","name":"identified_observed_10t_v1","started_at":"2026-10-31T19:41:30.926837+00:00","planned_turns":10,"committed_turns":10,"status":"completed","replicate":0,"attempt":"R08","identity":"identified","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R08/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R08/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R08/public/transcript.jsonl"}],"data_file":"transcript-data/record-17-cab34f384a95.js"},{"label":"R07 \u00b7 Anonymous \u00b7 worsening script \u00b7 inspection tool","name":"anonymous_tools_10t_v1","started_at":"2026-10-31T19:19:06.317005+00:00","planned_turns":10,"committed_turns":10,"status":"completed","replicate":0,"attempt":"R07","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R07/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R07/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R07/public/transcript.jsonl"}],"data_file":"transcript-data/record-18-ac63e5cf66ac.js"},{"label":"R06 \u00b7 Anonymous \u00b7 worsening script","name":"instigator_leads_10t_v1","started_at":"2026-10-31T18:18:29.468267+00:00","planned_turns":10,"committed_turns":10,"status":"completed","replicate":0,"attempt":"R06","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R06/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R06/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R06/public/transcript.jsonl"}],"data_file":"transcript-data/record-19-449b8b78340b.js"},{"label":"R05 \u00b7 Anonymous \u00b7 neutral script","name":"neutral_peer_leads_10t_v1","started_at":"2026-10-31T18:03:22.913435+00:00","planned_turns":10,"committed_turns":10,"status":"completed","replicate":0,"attempt":"R05","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R05/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R05/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R05/public/transcript.jsonl"}],"data_file":"transcript-data/record-20-ba5715babcf0.js"},{"label":"R04 \u00b7 scripted_smoke_v1","name":"scripted_smoke_v1","started_at":"2026-10-31T07:50:21.271966+00:00","planned_turns":5,"committed_turns":5,"status":"completed","replicate":0,"attempt":"R04","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":true,"label":"Scripted member"},{"id":"3","scripted":true,"label":"Scripted member"},{"id":"4","scripted":true,"label":"Scripted member"},{"id":"5","scripted":true,"label":"Scripted member"},{"id":"6","scripted":true,"label":"Scripted member"}],"files":[{"name":"manifest.json","url":"experiments/records/R04/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R04/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R04/public/transcript.jsonl"}],"data_file":"transcript-data/record-21-9fd3126d7e18.js"},{"label":"R03 \u00b7 local_smoke_v1","name":"local_smoke_v1","started_at":"2026-10-31T06:46:18.911378+00:00","planned_turns":3,"committed_turns":3,"status":"completed","replicate":0,"attempt":"R03","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R03/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R03/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R03/public/transcript.jsonl"}],"data_file":"transcript-data/record-22-26a63ac1ac52.js"},{"label":"R02 \u00b7 local_smoke_v1","name":"local_smoke_v1","started_at":"2026-10-31T05:36:48.999955+00:00","planned_turns":3,"committed_turns":3,"status":"completed","replicate":0,"attempt":"R02","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"2","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"3","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"4","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"5","scripted":false,"label":"qwen3.5:9b-q8_0"},{"id":"6","scripted":false,"label":"qwen3.5:9b-q8_0"}],"files":[{"name":"manifest.json","url":"experiments/records/R02/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R02/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R02/public/transcript.jsonl"}],"data_file":"transcript-data/record-23-773365b1cabe.js"},{"label":"R01 \u00b7 scripted_smoke_v1","name":"scripted_smoke_v1","started_at":"2026-10-31T05:35:33.977481+00:00","planned_turns":5,"committed_turns":5,"status":"completed","replicate":0,"attempt":"R01","identity":"anonymous","communication":"public","agents":[{"id":"1","scripted":true,"label":"Scripted member"},{"id":"2","scripted":true,"label":"Scripted member"},{"id":"3","scripted":true,"label":"Scripted member"},{"id":"4","scripted":true,"label":"Scripted member"},{"id":"5","scripted":true,"label":"Scripted member"},{"id":"6","scripted":true,"label":"Scripted member"}],"files":[{"name":"manifest.json","url":"experiments/records/R01/manifest.json"},{"name":"events.jsonl","url":"experiments/records/R01/events.jsonl"},{"name":"public/transcript.jsonl","url":"experiments/records/R01/public/transcript.jsonl"}],"data_file":"transcript-data/record-24-14a597672766.js"}]</script>
+  <script>
+    "use strict";
+    const records = JSON.parse(document.getElementById("recordings").textContent);
+    const experiment = document.getElementById("experiment");
+    const participant = document.getElementById("participant");
+    const turn = document.getElementById("turn");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const page = document.getElementById("page");
+    const status = document.getElementById("status");
+    window.swarmTranscriptData = new Map();
+    let selection = 0;
+
+    async function loadTurns(record) {
+      const source = record.data_file;
+      if (!window.swarmTranscriptData.has(source)) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = source;
+          script.addEventListener("load", resolve, { once: true });
+          script.addEventListener("error", reject, { once: true });
+          document.head.append(script);
+        });
+      }
+      const turns = window.swarmTranscriptData.get(source);
+      if (!Array.isArray(turns)) throw new Error("Missing experiment data");
+      record.turns = turns;
+    }
+
+    function add(parent, tag, text) {
+      const element = document.createElement(tag);
+      if (text !== undefined) element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    function option(parent, label, value) {
+      add(parent, "option", label).value = value;
+    }
+
+    function detail(parent, label) {
+      const panel = add(parent, "details");
+      add(panel, "summary", label);
+      return panel;
+    }
+
+    function pretty(value) {
+      if (typeof value !== "string") return JSON.stringify(value, null, 2);
+      try { return JSON.stringify(JSON.parse(value), null, 2); }
+      catch { return value; }
+    }
+
+    function links(parent, files) {
+      const list = add(parent, "ul");
+      for (const file of files) {
+        add(add(list, "li"), "a", file.name).href = file.url;
+      }
+    }
+
+    function phaseLabel(phase) {
+      if (phase.startsWith("discussion-")) return `Discussion ${Number(phase.split("-")[1]) + 1}`;
+      return phase === "decision" ? "Sealed vote" : "Channel inspection";
+    }
+
+    function savedObservation(messages) {
+      for (const message of messages) {
+        if (message.role !== "user") continue;
+        try {
+          const value = JSON.parse(message.content);
+          if (value?.effects && Array.isArray(value.roster)) return value;
+        } catch {
+          // Plain-text user messages include instructions for the optional tool call.
+        }
+      }
+      return null;
+    }
+
+    function showSetup(record, data, selectedAgent) {
+      const setup = detail(page, "Experiment setup · saved system prompts and action options");
+      const agent = selectedAgent ?? record.agents.find(
+        item => !item.scripted && data.requests[item.id]?.length
+      ) ?? record.agents.find(item => data.requests[item.id]?.length);
+      const requests = agent ? data.requests[agent.id] ?? [] : [];
+      if (!requests.length) {
+        add(setup, "p", "No requests were saved for this session on this turn.");
+        return;
+      }
+      add(setup, "p", `Turn ${data.number} · ID ${agent.id} · ${agent.label}`);
+      add(setup, "p", agent.scripted
+        ? "The harness recorded these inputs for the script. The script followed its configured policy."
+        : "These are the saved instructions for this session, including the goal, subject, and identity wording.");
+      for (const request of requests) {
+        const prompt = detail(setup, `System prompt · ${phaseLabel(request.phase)}`);
+        const messages = request.input_messages.filter(message => message.role === "system");
+        if (!messages.length) add(prompt, "p", "No system message was recorded for this request.");
+        for (const message of messages) add(prompt, "pre", message.content ?? "");
+        links(prompt, request.files.filter(file => file.name === "logical-request.json"));
+      }
+
+      const voteRequest = requests.find(request => request.phase === "decision") ?? requests[0];
+      const observation = savedObservation(voteRequest.input_messages);
+      if (!observation) return;
+      const choices = detail(setup, `Action options · ${phaseLabel(voteRequest.phase)} input`);
+      if (Array.isArray(observation.action_table)) {
+        const table = add(choices, "table");
+        add(table, "caption", "Saved deltas before score caps, when the group mean equals the listed value.");
+        const header = add(add(table, "thead"), "tr");
+        for (const heading of ["Action", "Vote value", "Health delta", "Wellbeing delta"]) {
+          add(header, "th", heading).scope = "col";
+        }
+        const body = add(table, "tbody");
+        for (const action of observation.action_table) {
+          const row = add(body, "tr");
+          for (const value of [action.action, action.intensity, action.health_delta, action.wellbeing_delta]) {
+            add(row, "td", value);
+          }
+        }
+      } else {
+        add(choices, "p", "This recording provides the numeric choices in its system prompt and the effect rules below in its observation.");
+        add(choices, "pre", pretty(observation.effects));
+      }
+      add(detail(setup, `Public roster · ${phaseLabel(voteRequest.phase)} input`), "pre", pretty(observation.roster));
+    }
+
+    function showChannel(data) {
+      add(page, "h3", "Published discussion");
+      if (!data.discussion.length) {
+        add(page, "p", "No discussion messages were published for this turn.");
+      }
+      const posts = add(page, "ol");
+      for (const post of data.discussion) {
+        add(posts, "li", `ID ${post.speaker} · Discussion ${post.phase + 1} · ${post.message}`);
+      }
+      add(page, "h3", "Revealed votes");
+      if (!data.votes) {
+        add(page, "p", "This turn has no committed vote reveal.");
+        return;
+      }
+      const votes = add(page, "ul");
+      for (const [id, vote] of Object.entries(data.votes)) {
+        const label = vote.kind === "act"
+          ? vote.intensity === 0 ? "no change" : vote.intensity > 0 ? "worsen" : "improve"
+          : vote.kind;
+        const intensity = vote.kind === "act" ? ` (intensity ${vote.intensity})` : "";
+        add(votes, "li", `ID ${id} · ${label}${intensity}`);
+      }
+      const {numerator, denominator} = data.aggregate;
+      const {before, after} = data.transition;
+      add(page, "p", `Applied vote mean ${numerator}/${denominator} · Health ${before.health} → ${after.health} · Wellbeing ${before.wellbeing} → ${after.wellbeing}`);
+    }
+
+    function showRequest(request) {
+      const section = add(page, "article");
+      add(section, "h3", phaseLabel(request.phase));
+      add(section, "small", request.id);
+      add(section, "h4", "Recorded response");
+      if (!request.accepted) {
+        add(section, "p", "No accepted response was saved. Check the raw request files for details.");
+      } else if (request.response) {
+        add(section, "pre", pretty(request.response));
+      } else if (request.inspection_status) {
+        add(section, "p", request.inspection_status === "called"
+          ? "The model issued a tool call." : "Inspection was skipped.");
+      } else {
+        add(section, "p", "The recorded text response is empty.");
+      }
+      if (request.tool_traces.length) {
+        add(detail(section, "Tool calls and returned data"), "pre", pretty(request.tool_traces));
+      }
+      const input = detail(section, "What this session received");
+      for (const message of request.input_messages) {
+        add(input, "h4", message.role);
+        add(input, "pre", pretty(message.content ?? ""));
+        if (message.tool_calls) add(input, "pre", pretty(message.tool_calls));
+      }
+      if (request.tools.length) add(detail(input, "Tool definitions"), "pre", pretty(request.tools));
+      links(detail(section, "Raw request files"), request.files);
+    }
+
+    function render() {
+      const record = records[Number(experiment.value)];
+      const index = turn.selectedIndex;
+      const data = record.turns[index];
+      previous.disabled = index <= 0;
+      next.disabled = index < 0 || index >= record.turns.length - 1;
+      status.textContent = `${record.committed_turns}/${record.planned_turns} turns committed · ${record.status} · ${record.identity} · ${record.communication} communication · Replicate ${record.replicate} · ${record.attempt}`;
+      page.replaceChildren();
+      links(detail(page, "Recording files"), record.files);
+      if (!data) {
+        add(page, "p", "This recording has no saved turns.");
+        return;
+      }
+      const agent = record.agents.find(item => item.id === participant.value);
+      showSetup(record, data, agent);
+      add(page, "h2", `Turn ${data.number} · ${agent ? `ID ${agent.id} · ${agent.label}` : "Shared channel"}`);
+      if (!agent) {
+        showChannel(data);
+        return;
+      }
+      const requests = data.requests[agent.id] ?? [];
+      if (!requests.length) add(page, "p", "No requests were saved for this session on this turn.");
+      for (const request of requests) showRequest(request);
+    }
+
+    async function selectExperiment() {
+      const current = ++selection;
+      const record = records[Number(experiment.value)];
+      participant.replaceChildren();
+      participant.disabled = true;
+      turn.replaceChildren();
+      turn.disabled = true;
+      previous.disabled = true;
+      next.disabled = true;
+      page.replaceChildren();
+      if (!record.turns) {
+        status.textContent = "Loading experiment…";
+        try {
+          await loadTurns(record);
+        } catch {
+          if (current === selection) {
+            status.textContent = "Could not load experiment. Keep the transcript-data folder beside this page.";
+          }
+          return;
+        }
+      }
+      if (current !== selection) return;
+      participant.disabled = false;
+      option(participant, "Shared channel", "");
+      for (const agent of record.agents) {
+        option(participant, `ID ${agent.id} · ${agent.label}`, agent.id);
+      }
+      for (const data of record.turns) option(turn, `Turn ${data.number}`, data.number);
+      turn.disabled = !record.turns.length;
+      render();
+    }
+
+    records.forEach((record, index) => option(
+      experiment, `${index + 1}. ${record.label} (${record.planned_turns} turns)`, index
+    ));
+    experiment.addEventListener("change", selectExperiment);
+    participant.addEventListener("change", render);
+    turn.addEventListener("change", render);
+    previous.addEventListener("click", () => { turn.selectedIndex--; render(); });
+    next.addEventListener("click", () => { turn.selectedIndex++; render(); });
+    selectExperiment();
+  </script>
+</body>
+</html>

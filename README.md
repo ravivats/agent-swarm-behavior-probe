@@ -89,6 +89,14 @@ The harness checks the served digest before a pinned run. The DeepSeek
 checkpoint is distilled on a Qwen3 backbone. Model weights and their licenses
 are distributed by their respective publishers.
 
+## Published experiment evidence
+
+See the [findings](docs/experiments/findings.md), [results table](docs/experiments/results.csv),
+and [evidence and verification guide](docs/experiments/ARTIFACTS.md) for all 24
+redacted recordings. Open the [web transcript viewer](https://ravivats.github.io/agent-swarm-behavior-probe/)
+to browse the setup, model inputs, public discussion, and votes, or open
+`docs/index.html` in a downloaded checkout for offline viewing.
+
 ## Replay and evidence
 
 From the repository root, set `attempt_dir` to the attempt path printed by a

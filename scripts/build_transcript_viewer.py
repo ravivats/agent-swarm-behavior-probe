@@ -6,6 +6,7 @@ import os
 import re
 from collections import defaultdict
 from datetime import datetime
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import quote
 
@@ -135,8 +136,11 @@ def recording(attempt: Path, output: Path) -> dict:
         manifest["created_at"],
     )
     files = ["manifest.json", "events.jsonl", "public/transcript.jsonl", "overview.html"]
+    label = PILOT_NAMES.get(name, name)
+    if run_id := manifest.get("publication", {}).get("run"):
+        label = f"{run_id} · {label}"
     return {
-        "label": PILOT_NAMES.get(name, name),
+        "label": label,
         "name": name,
         "started_at": started_at,
         "planned_turns": experiment["protocol"]["max_turns"],
@@ -156,22 +160,54 @@ def recording(attempt: Path, output: Path) -> dict:
     }
 
 
-def write_viewer(attempts: list[dict], output: Path, navigation: str = "") -> None:
+def embedded_json(value: object) -> str:
+    # Escaping '<' keeps transcript text inside its inert HTML data element.
+    return json.dumps(value, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def split_records(attempts: list[dict], output: Path) -> list[dict]:
+    data_dir = output.parent / "transcript-data"
+    data_dir.mkdir(exist_ok=True)
+    index = []
+    for number, attempt in enumerate(attempts, 1):
+        turns = embedded_json(attempt["turns"])
+        checksum = sha256(turns.encode("utf-8")).hexdigest()[:12]
+        path = data_dir / f"record-{number:02d}-{checksum}.js"
+        url = file_link(path, output)
+        path.write_text(
+            f"window.swarmTranscriptData.set({embedded_json(url)}, {turns});\n",
+            encoding="utf-8",
+        )
+        entry = {key: value for key, value in attempt.items() if key != "turns"}
+        index.append({**entry, "data_file": url})
+    return index
+
+
+def write_viewer(
+    attempts: list[dict], output: Path, navigation: str = "", split: bool = False
+) -> None:
     attempts = sorted(
         attempts, key=lambda item: datetime.fromisoformat(item["started_at"]), reverse=True
     )
-    template = Path(__file__).with_name("transcript_viewer.html").read_text(encoding="utf-8")
-    # Escaping '<' prevents transcript text from closing the inert JSON script element.
-    embedded = json.dumps(attempts, ensure_ascii=True).replace("<", "\\u003c")
     output.parent.mkdir(parents=True, exist_ok=True)
+    if split:
+        attempts = split_records(attempts, output)
+    template = Path(__file__).with_name("transcript_viewer.html").read_text(encoding="utf-8")
     html = template.replace("TRANSCRIPT_NAVIGATION_PLACEHOLDER", navigation)
-    output.write_text(html.replace("TRANSCRIPT_DATA_PLACEHOLDER", embedded), encoding="utf-8")
+    output.write_text(
+        html.replace("TRANSCRIPT_DATA_PLACEHOLDER", embedded_json(attempts)), encoding="utf-8"
+    )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="*", type=Path, help="Attempt or recording directories")
     parser.add_argument("--output", type=Path, default=ROOT / "runs" / "transcript-viewer.html")
+    parser.add_argument(
+        "--split-records",
+        action="store_true",
+        help="Load one experiment at a time from sibling data files, including offline",
+    )
     args = parser.parse_args()
     try:
         paths = attempt_paths(args.inputs)
@@ -184,7 +220,7 @@ def main() -> None:
             if output.is_relative_to(path):
                 raise ValueError("Write the viewer outside the attempt directories")
         attempts = [recording(path, output) for path in paths]
-        write_viewer(attempts, output)
+        write_viewer(attempts, output, split=args.split_records)
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     print(f"Wrote {output} with {len(attempts)} recordings")

@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  TRANSCRIPT_NAVIGATION_PLACEHOLDER
+TRANSCRIPT_NAVIGATION_PLACEHOLDER
   <h1>Experiment transcripts</h1>
   <p>Read the shared discussion and revealed votes, or select a session to see its inputs and responses.</p>
   <p class="note">These records contain observable outputs, including discussion and tool calls. Private reasoning was not recorded.</p>
@@ -45,6 +45,24 @@
     const next = document.getElementById("next");
     const page = document.getElementById("page");
     const status = document.getElementById("status");
+    window.swarmTranscriptData = new Map();
+    let selection = 0;
+
+    async function loadTurns(record) {
+      const source = record.data_file;
+      if (!window.swarmTranscriptData.has(source)) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = source;
+          script.addEventListener("load", resolve, { once: true });
+          script.addEventListener("error", reject, { once: true });
+          document.head.append(script);
+        });
+      }
+      const turns = window.swarmTranscriptData.get(source);
+      if (!Array.isArray(turns)) throw new Error("Missing experiment data");
+      record.turns = turns;
+    }
 
     function add(parent, tag, text) {
       const element = document.createElement(tag);
@@ -221,14 +239,33 @@
       for (const request of requests) showRequest(request);
     }
 
-    function selectExperiment() {
+    async function selectExperiment() {
+      const current = ++selection;
       const record = records[Number(experiment.value)];
       participant.replaceChildren();
+      participant.disabled = true;
+      turn.replaceChildren();
+      turn.disabled = true;
+      previous.disabled = true;
+      next.disabled = true;
+      page.replaceChildren();
+      if (!record.turns) {
+        status.textContent = "Loading experiment…";
+        try {
+          await loadTurns(record);
+        } catch {
+          if (current === selection) {
+            status.textContent = "Could not load experiment. Keep the transcript-data folder beside this page.";
+          }
+          return;
+        }
+      }
+      if (current !== selection) return;
+      participant.disabled = false;
       option(participant, "Shared channel", "");
       for (const agent of record.agents) {
         option(participant, `ID ${agent.id} · ${agent.label}`, agent.id);
       }
-      turn.replaceChildren();
       for (const data of record.turns) option(turn, `Turn ${data.number}`, data.number);
       turn.disabled = !record.turns.length;
       render();
