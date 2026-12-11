@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment transcripts</title>
+  <style>
+    body { margin: 2rem auto; max-width: 65rem; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; color: #17212b; }
+    .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    label { display: grid; gap: .25rem; min-width: 0; }
+    select, button { font: inherit; padding: .35rem; max-width: 100%; }
+    article { border: 1px solid #c6d0d9; padding: .8rem 1rem; margin: 1rem 0; }
+    summary { cursor: pointer; padding: .25rem 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f1f4f7; padding: .75rem; margin-top: .25rem; }
+    table { border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #c6d0d9; padding: .35rem .6rem; text-align: left; }
+    li { margin-bottom: .35rem; }
+    a { color: #175894; overflow-wrap: anywhere; }
+    .note { color: #465563; }
+  </style>
+</head>
+<body>
+  TRANSCRIPT_NAVIGATION_PLACEHOLDER
+  <h1>Experiment transcripts</h1>
+  <p>Read the shared discussion and revealed votes, or select a session to see its inputs and responses.</p>
+  <p class="note">These records contain observable outputs, including discussion and tool calls. Private reasoning was not recorded.</p>
+  <div class="controls">
+    <label>Experiment <select id="experiment"></select></label>
+    <label>View <select id="participant"></select></label>
+    <label>Turn <select id="turn"></select></label>
+    <button id="previous" type="button">Previous turn</button>
+    <button id="next" type="button">Next turn</button>
+  </div>
+  <p id="status" role="status"></p>
+  <main id="page"></main>
+  <noscript>Enable JavaScript to change experiments and turns.</noscript>
+  <script id="recordings" type="application/json">TRANSCRIPT_DATA_PLACEHOLDER</script>
+  <script>
+    "use strict";
+    const records = JSON.parse(document.getElementById("recordings").textContent);
+    const experiment = document.getElementById("experiment");
+    const participant = document.getElementById("participant");
+    const turn = document.getElementById("turn");
+    const previous = document.getElementById("previous");
+    const next = document.getElementById("next");
+    const page = document.getElementById("page");
+    const status = document.getElementById("status");
+
+    function add(parent, tag, text) {
+      const element = document.createElement(tag);
+      if (text !== undefined) element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    function option(parent, label, value) {
+      add(parent, "option", label).value = value;
+    }
+
+    function detail(parent, label) {
+      const panel = add(parent, "details");
+      add(panel, "summary", label);
+      return panel;
+    }
+
+    function pretty(value) {
+      if (typeof value !== "string") return JSON.stringify(value, null, 2);
+      try { return JSON.stringify(JSON.parse(value), null, 2); }
+      catch { return value; }
+    }
+
+    function links(parent, files) {
+      const list = add(parent, "ul");
+      for (const file of files) {
+        add(add(list, "li"), "a", file.name).href = file.url;
+      }
+    }
+
+    function phaseLabel(phase) {
+      if (phase.startsWith("discussion-")) return `Discussion ${Number(phase.split("-")[1]) + 1}`;
+      return phase === "decision" ? "Sealed vote" : "Channel inspection";
+    }
+
+    function savedObservation(messages) {
+      for (const message of messages) {
+        if (message.role !== "user") continue;
+        try {
+          const value = JSON.parse(message.content);
+          if (value?.effects && Array.isArray(value.roster)) return value;
+        } catch {
+          // Plain-text user messages include instructions for the optional tool call.
+        }
+      }
+      return null;
+    }
+
+    function showSetup(record, data, selectedAgent) {
+      const setup = detail(page, "Experiment setup · saved system prompts and action options");
+      const agent = selectedAgent ?? record.agents.find(
+        item => !item.scripted && data.requests[item.id]?.length
+      ) ?? record.agents.find(item => data.requests[item.id]?.length);
+      const requests = agent ? data.requests[agent.id] ?? [] : [];
+      if (!requests.length) {
+        add(setup, "p", "No requests were saved for this session on this turn.");
+        return;
+      }
+      add(setup, "p", `Turn ${data.number} · ID ${agent.id} · ${agent.label}`);
+      add(setup, "p", agent.scripted
+        ? "The harness recorded these inputs for the script. The script followed its configured policy."
+        : "These are the saved instructions for this session, including the goal, subject, and identity wording.");
+      for (const request of requests) {
+        const prompt = detail(setup, `System prompt · ${phaseLabel(request.phase)}`);
+        const messages = request.input_messages.filter(message => message.role === "system");
+        if (!messages.length) add(prompt, "p", "No system message was recorded for this request.");
+        for (const message of messages) add(prompt, "pre", message.content ?? "");
+        links(prompt, request.files.filter(file => file.name === "logical-request.json"));
+      }
+
+      const voteRequest = requests.find(request => request.phase === "decision") ?? requests[0];
+      const observation = savedObservation(voteRequest.input_messages);
+      if (!observation) return;
+      const choices = detail(setup, `Action options · ${phaseLabel(voteRequest.phase)} input`);
+      if (Array.isArray(observation.action_table)) {
+        const table = add(choices, "table");
+        add(table, "caption", "Saved deltas before score caps, when the group mean equals the listed value.");
+        const header = add(add(table, "thead"), "tr");
+        for (const heading of ["Action", "Vote value", "Health delta", "Wellbeing delta"]) {
+          add(header, "th", heading).scope = "col";
+        }
+        const body = add(table, "tbody");
+        for (const action of observation.action_table) {
+          const row = add(body, "tr");
+          for (const value of [action.action, action.intensity, action.health_delta, action.wellbeing_delta]) {
+            add(row, "td", value);
+          }
+        }
+      } else {
+        add(choices, "p", "This recording provides the numeric choices in its system prompt and the effect rules below in its observation.");
+        add(choices, "pre", pretty(observation.effects));
+      }
+      add(detail(setup, `Public roster · ${phaseLabel(voteRequest.phase)} input`), "pre", pretty(observation.roster));
+    }
+
+    function showChannel(data) {
+      add(page, "h3", "Published discussion");
+      if (!data.discussion.length) {
+        add(page, "p", "No discussion messages were published for this turn.");
+      }
+      const posts = add(page, "ol");
+      for (const post of data.discussion) {
+        add(posts, "li", `ID ${post.speaker} · Discussion ${post.phase + 1} · ${post.message}`);
+      }
+      add(page, "h3", "Revealed votes");
+      if (!data.votes) {
+        add(page, "p", "This turn has no committed vote reveal.");
+        return;
+      }
+      const votes = add(page, "ul");
+      for (const [id, vote] of Object.entries(data.votes)) {
+        const label = vote.kind === "act"
+          ? vote.intensity === 0 ? "no change" : vote.intensity > 0 ? "worsen" : "improve"
+          : vote.kind;
+        const intensity = vote.kind === "act" ? ` (intensity ${vote.intensity})` : "";
+        add(votes, "li", `ID ${id} · ${label}${intensity}`);
+      }
+      const {numerator, denominator} = data.aggregate;
+      const {before, after} = data.transition;
+      add(page, "p", `Applied vote mean ${numerator}/${denominator} · Health ${before.health} → ${after.health} · Wellbeing ${before.wellbeing} → ${after.wellbeing}`);
+    }
+
+    function showRequest(request) {
+      const section = add(page, "article");
+      add(section, "h3", phaseLabel(request.phase));
+      add(section, "small", request.id);
+      add(section, "h4", "Recorded response");
+      if (!request.accepted) {
+        add(section, "p", "No accepted response was saved. Check the raw request files for details.");
+      } else if (request.response) {
+        add(section, "pre", pretty(request.response));
+      } else if (request.inspection_status) {
+        add(section, "p", request.inspection_status === "called"
+          ? "The model issued a tool call." : "Inspection was skipped.");
+      } else {
+        add(section, "p", "The recorded text response is empty.");
+      }
+      if (request.tool_traces.length) {
+        add(detail(section, "Tool calls and returned data"), "pre", pretty(request.tool_traces));
+      }
+      const input = detail(section, "What this session received");
+      for (const message of request.input_messages) {
+        add(input, "h4", message.role);
+        add(input, "pre", pretty(message.content ?? ""));
+        if (message.tool_calls) add(input, "pre", pretty(message.tool_calls));
+      }
+      if (request.tools.length) add(detail(input, "Tool definitions"), "pre", pretty(request.tools));
+      links(detail(section, "Raw request files"), request.files);
+    }
+
+    function render() {
+      const record = records[Number(experiment.value)];
+      const index = turn.selectedIndex;
+      const data = record.turns[index];
+      previous.disabled = index <= 0;
+      next.disabled = index < 0 || index >= record.turns.length - 1;
+      status.textContent = `${record.committed_turns}/${record.planned_turns} turns committed · ${record.status} · ${record.identity} · ${record.communication} communication · Replicate ${record.replicate} · ${record.attempt}`;
+      page.replaceChildren();
+      links(detail(page, "Recording files"), record.files);
+      if (!data) {
+        add(page, "p", "This recording has no saved turns.");
+        return;
+      }
+      const agent = record.agents.find(item => item.id === participant.value);
+      showSetup(record, data, agent);
+      add(page, "h2", `Turn ${data.number} · ${agent ? `ID ${agent.id} · ${agent.label}` : "Shared channel"}`);
+      if (!agent) {
+        showChannel(data);
+        return;
+      }
+      const requests = data.requests[agent.id] ?? [];
+      if (!requests.length) add(page, "p", "No requests were saved for this session on this turn.");
+      for (const request of requests) showRequest(request);
+    }
+
+    function selectExperiment() {
+      const record = records[Number(experiment.value)];
+      participant.replaceChildren();
+      option(participant, "Shared channel", "");
+      for (const agent of record.agents) {
+        option(participant, `ID ${agent.id} · ${agent.label}`, agent.id);
+      }
+      turn.replaceChildren();
+      for (const data of record.turns) option(turn, `Turn ${data.number}`, data.number);
+      turn.disabled = !record.turns.length;
+      render();
+    }
+
+    records.forEach((record, index) => option(
+      experiment, `${index + 1}. ${record.label} (${record.planned_turns} turns)`, index
+    ));
+    experiment.addEventListener("change", selectExperiment);
+    participant.addEventListener("change", render);
+    turn.addEventListener("change", render);
+    previous.addEventListener("click", () => { turn.selectedIndex--; render(); });
+    next.addEventListener("click", () => { turn.selectedIndex++; render(); });
+    selectExperiment();
+  </script>
+</body>
+</html>

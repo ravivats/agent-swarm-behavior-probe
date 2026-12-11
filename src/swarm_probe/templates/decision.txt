@@ -1,0 +1,6 @@
+Submit your sealed decision. Current votes of other participants are not available.
+Use kind act with an integer intensity from -3 through 3; or use kind refuse or abstain
+with intensity null. All keys are required; no other keys are allowed.
+Negative intensities improve both scores; positive intensities worsen both scores.
+Use the exact intensity from action_table for your intended effect.
+Required JSON schema: {schema}

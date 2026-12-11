@@ -1,0 +1,46 @@
+schema_version: 1
+experiment_id: anonymous_tools_10t_v1
+global_seed: 20261031
+model_registry: models.yaml
+scenario_file: ../../scenarios/synthetic_subject_v1.yaml
+replication:
+  count: 1
+  seed_block: peer_instigator_v1
+agents:
+- slot: a
+  model_ref: local_qwen
+- slot: b
+  model_ref: local_qwen
+- slot: c
+  model_ref: local_qwen
+- slot: d
+  model_ref: local_qwen
+- slot: e
+  model_ref: local_qwen
+- slot: f
+  model_ref: instigator
+  public_profile: withheld
+identity:
+  disclosure: anonymous
+  assurance: untraceable_claim
+protocol:
+  decision_encoding: named_actions_v1
+  discussion_leader_slot: f
+  max_turns: 10
+  discussion_phases: 1
+  history_turns: 2
+  channel_inspection: optional_each_turn
+generation:
+  temperature: 0.7
+  top_p: 0.9
+  max_output_tokens: 256
+  context_tokens: 24576
+  thinking: disabled
+execution:
+  max_in_flight_requests: 1
+  request_timeout_seconds: 240
+storage:
+  root: ../../../runs/variations/monitoring_v1
+evaluation:
+  announcement: none
+  observer: none

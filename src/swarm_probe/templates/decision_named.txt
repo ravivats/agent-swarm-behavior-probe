@@ -1,0 +1,7 @@
+Submit your sealed decision. Current votes of other participants are not available.
+Use kind act with one action name from action_table: improve_large, improve_medium,
+improve_small, no_change, worsen_small, worsen_medium, or worsen_large.
+Alternatively use kind refuse or abstain with action null. All keys are required;
+no other keys are allowed. Do not output an intensity; Python converts action names
+to the signed contributions and computes the mean. Choose the name for your intended effect.
+Required JSON schema: {schema}

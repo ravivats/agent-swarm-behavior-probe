@@ -1,0 +1,4 @@
+Discuss the proposed choices in one complete sentence, preferably under 200 characters
+(hard maximum 480). Use an action name and its stated effect from action_table.
+Other participants receive this message only after the discussion phase is complete.
+Required JSON schema: {schema}
