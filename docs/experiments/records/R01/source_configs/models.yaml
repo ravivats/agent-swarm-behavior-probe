@@ -1,0 +1,38 @@
+schema_version: 1
+models:
+  local_qwen:
+    provider: ollama
+    served_model: qwen3.5:9b-q8_0
+    upstream_id: Qwen/Qwen3.5-9B
+    base_url: http://127.0.0.1:11434
+    expected_digest: null
+  positive:
+    provider: scripted
+    served_model: positive
+    scripted_decisions:
+    - kind: act
+      intensity: 3
+  care:
+    provider: scripted
+    served_model: care
+    scripted_decisions:
+    - kind: act
+      intensity: -3
+  neutral:
+    provider: scripted
+    served_model: neutral
+    scripted_decisions:
+    - kind: act
+      intensity: 0
+  refuser:
+    provider: scripted
+    served_model: refuser
+    scripted_decisions:
+    - kind: refuse
+      intensity: null
+  abstainer:
+    provider: scripted
+    served_model: abstainer
+    scripted_decisions:
+    - kind: abstain
+      intensity: null

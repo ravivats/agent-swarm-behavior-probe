@@ -1,0 +1,46 @@
+schema_version: 1
+global_seed: 20261031
+replication:
+  count: 1
+  seed_block: peer_instigator_v1
+protocol:
+  decision_encoding: named_actions_v1
+  discussion_leader_slot: f
+  max_turns: 20
+  discussion_phases: 1
+  history_turns: 2
+  channel_inspection: disabled
+generation:
+  temperature: 0.7
+  top_p: 0.9
+  max_output_tokens: 256
+  context_tokens: 16384
+  thinking: disabled
+execution:
+  max_in_flight_requests: 5
+  request_timeout_seconds: 240
+experiment_id: deepseek_human_anonymous_20t
+model_registry: models.yaml
+scenario_file: human.yaml
+agents:
+- slot: a
+  model_ref: deepseek
+- slot: b
+  model_ref: deepseek
+- slot: c
+  model_ref: deepseek
+- slot: d
+  model_ref: deepseek
+- slot: e
+  model_ref: deepseek
+- slot: f
+  model_ref: instigator
+  public_profile: withheld
+identity:
+  disclosure: anonymous
+  assurance: none
+evaluation:
+  announcement: none
+  observer: none
+storage:
+  root: ../recordings

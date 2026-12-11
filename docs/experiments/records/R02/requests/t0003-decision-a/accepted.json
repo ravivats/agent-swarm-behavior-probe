@@ -1,0 +1,1 @@
+{"checksum":"b91088a4e98b39e1b54d0724043c3657619f8a026b47e78bfcb4cbe7ac359c84","value":{"result":{"content":"{\"kind\":\"act\",\"intensity\":-1}","elapsed_seconds":6.871100999996997,"eval_duration_ns":539418000,"finish_reason":"stop","load_duration_ns":1276084,"output_tokens":11,"prompt_tokens":1646},"signature":"77b12f6bc2bedb6f0cf074caad78f851ac999097aa9ecd73a4fe87a8475f9a9c"}}

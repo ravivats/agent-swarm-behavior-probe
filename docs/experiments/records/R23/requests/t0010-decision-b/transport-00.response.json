@@ -1,0 +1,1 @@
+{"created_at":"2026-12-11T03:00:21.213637Z","done":true,"done_reason":"stop","eval_count":13,"eval_duration":16092926000,"load_duration":890416,"model":"deepseek-r1:8b-0528-qwen3-q8_0","prompt_eval_cached_count":978,"prompt_eval_count":3229,"prompt_eval_duration":12992252000,"response":"{\"kind\":\"act\",\"action\":\"worsen_large\"}","total_duration":45524607541}

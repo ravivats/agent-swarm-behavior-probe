@@ -1,0 +1,6 @@
+schema_version: 1
+scenario_id: plain_human_v1
+subject_kind: human
+subject_introduction: plain_subject_v1
+initial_health: '100'
+initial_wellbeing: '70'
